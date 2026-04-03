@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: scrappify-db
+    environment:
+      POSTGRES_DB: scrappify
+      POSTGRES_USER: scrappify_user
+      POSTGRES_PASSWORD: scrappify_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - scrappify-net
+
+  backend:
+    build: ./backend
+    container_name: scrappify-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/scrappify
+      SPRING_DATASOURCE_USERNAME: scrappify_user
+      SPRING_DATASOURCE_PASSWORD: scrappify_pass
+      JWT_SECRET: scrappify_super_secret_jwt_key_2024_change_in_production
+      JWT_EXPIRATION: 86400000
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    networks:
+      - scrappify-net
+
+  frontend:
+    build: ./frontend
+    container_name: scrappify-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - scrappify-net
+
+volumes:
+  postgres_data:
+
+networks:
+  scrappify-net:
+    driver: bridge

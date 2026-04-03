@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/scrappify}
+    username: ${SPRING_DATASOURCE_USERNAME:scrappify_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:scrappify_pass}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+jwt:
+  secret: ${JWT_SECRET:scrappify_super_secret_jwt_key_2024_change_in_production}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+server:
+  port: 8080
